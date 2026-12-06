@@ -3,9 +3,16 @@
 学習前に今回の目標を決め、ポモドーロタイマーで自分の学習時間を計測し、学習後に振り返りを記録できるWebアプリです。
 学習中はブラウンノイズが流れます。
 
+<img src="docs/readme-images/timer-overview.png" alt="ポモドーロタイマーの画面" width="800">
+
 ## 公開URL
 
 [目標設定と振り返りが記録できるポモドーロタイマーを開く](https://pomodoro-reflection-25604475893.asia-southeast1.run.app/)
+
+### 動作確認用のアカウント
+
+- アカウント：`<DEMO_ACCOUNT>`
+- パスワード：`<DEMO_PASSWORD>`
 
 ## 主な機能
 
@@ -37,7 +44,32 @@
 5. 必要に応じて振り返りを記録する。
 6. 過去の振り返り履歴から内容を確認・編集する。
 
-## 初回セットアップ
+## 画面
+
+### タイマー
+
+目標を設定してタイマーを開始すると、ブラウンノイズを流しながら学習時間を計測します。
+
+<img src="docs/readme-images/timer-running.png" alt="稼働中のタイマー画面" width="800">
+
+### 振り返り
+
+学習終了後に取り組んだことや次にやることを記録できます。
+
+<img src="docs/readme-images/reflection-form.png" alt="振り返りの入力画面" width="800">
+
+### 過去の記録
+
+保存した学習時間と振り返りを日付ごとに確認できます。
+
+<img src="docs/readme-images/reflection-history.png" alt="過去の振り返り画面" width="800">
+
+## 開発者向け情報
+
+<details>
+<summary>ローカル環境での起動方法</summary>
+
+### 必要なもの
 
 必要なものはNode.js 24系（24.22.1以上）、Python 3.13系、Dockerです。
 
@@ -90,7 +122,18 @@ PostgreSQL、Django、フロントエンドを起動した状態で、次のURL�
 - `http://127.0.0.1:8000/api/health/`: Djangoの接続確認
 - `http://localhost:5173/`: Reactの画面確認
 
-## テストと品質確認
+### 6. PostgreSQLを止める
+
+```bash
+docker compose stop db
+```
+
+`docker compose stop`では保存済みデータは削除されません。
+
+</details>
+
+<details>
+<summary>テスト・品質確認</summary>
 
 次のコマンドは開発サーバーを起動するものではなく、自動テスト、静的検査、本番用ビルドを確認するものです。いずれもリポジトリ直下から実行します。
 
@@ -111,13 +154,12 @@ npm run test
 npm run build
 ```
 
-## PostgreSQLを止める
+</details>
 
-```bash
-docker compose stop db
-```
+## 今後の改善予定
 
-`docker compose stop`では保存済みデータは削除されません。
+- タイマー画面の表示、状態管理、保存処理の責務を分け、変更しやすい構成にする
+- パスワード再設定や二段階認証など、アカウント保護を強化する
 
 ## 設計資料
 

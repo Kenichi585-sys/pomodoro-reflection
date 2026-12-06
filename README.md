@@ -11,8 +11,8 @@
 
 ### 動作確認用のアカウント
 
-- アカウント：`<DEMO_ACCOUNT>`
-- パスワード：`<DEMO_PASSWORD>`
+- アカウント：example@gmail.com
+- パスワード：fjfjfjfj
 
 ## 主な機能
 
